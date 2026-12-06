@@ -1,7 +1,14 @@
 import React from 'react';
-import { Coffee, Cpu, Disc3, FileText, Home, Library, ListMusic, User } from 'lucide-react';
+import { Award, Coffee, Cpu, Disc3, FileText, Home, Library, ListMusic, User } from 'lucide-react';
 
-export type NavSection = 'overview' | 'highlights' | 'about' | 'stack' | 'off-the-clock' | 'projects';
+export type NavSection =
+  | 'overview'
+  | 'about'
+  | 'stack'
+  | 'projects'
+  | 'highlights'
+  | 'certifications'
+  | 'off-the-clock';
 
 interface SidebarProps {
   activeSection: NavSection;
@@ -16,11 +23,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
 }) => {
   const navItems: { id: NavSection; label: string; icon: React.ReactNode }[] = [
     { id: 'overview', label: 'Overview', icon: <Home className="h-5 w-5" /> },
-    { id: 'highlights', label: 'Top Highlights', icon: <ListMusic className="h-5 w-5" /> },
     { id: 'about', label: 'About', icon: <User className="h-5 w-5" /> },
     { id: 'stack', label: 'Tech Stack', icon: <Cpu className="h-5 w-5" /> },
-    { id: 'off-the-clock', label: 'Off the Clock', icon: <Coffee className="h-5 w-5" /> },
     { id: 'projects', label: 'Projects', icon: <Disc3 className="h-5 w-5" /> },
+    { id: 'highlights', label: 'Highlights', icon: <ListMusic className="h-5 w-5" /> },
+    { id: 'certifications', label: 'Certifications', icon: <Award className="h-5 w-5" /> },
+    { id: 'off-the-clock', label: 'Off the Clock', icon: <Coffee className="h-5 w-5" /> },
   ];
 
   return (

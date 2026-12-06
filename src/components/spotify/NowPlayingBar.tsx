@@ -1,9 +1,10 @@
 import React from 'react';
 import { Copy, Download, Github, Linkedin, Pause, Play } from 'lucide-react';
-import { PROFILE, TrackItem } from '../../data/spotifyData';
+import { AlbumProject, PROFILE, TrackItem } from '../../data/spotifyData';
 
 interface NowPlayingBarProps {
   activeTrack: TrackItem | null;
+  activeProject: AlbumProject | null;
   isPlaying: boolean;
   onTogglePlay: () => void;
   scrollProgress: number;
@@ -13,16 +14,21 @@ interface NowPlayingBarProps {
 
 export const NowPlayingBar: React.FC<NowPlayingBarProps> = ({
   activeTrack,
+  activeProject,
   isPlaying,
   onTogglePlay,
   scrollProgress,
   onCopyEmail,
   onDownloadResume,
 }) => {
-  const title = activeTrack
+  const title = activeProject
+    ? activeProject.title
+    : activeTrack
     ? activeTrack.title
     : 'Currently Building: Scalable Backend & AI Workflows';
-  const subtitle = activeTrack
+  const subtitle = activeProject
+    ? `${activeProject.subtitle} • Vinyl LP`
+    : activeTrack
     ? `${activeTrack.stackTag} • ${activeTrack.plays}`
     : 'Vidushi Sharma • Accenture (2+ Yrs)';
 

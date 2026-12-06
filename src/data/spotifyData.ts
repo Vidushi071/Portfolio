@@ -17,13 +17,26 @@ export interface AlbumProject {
   id: string;
   title: string;
   subtitle: string;
+  summary: string;
   year: string;
   gradient: string;
+  labelColor: string;
   accentShape: string;
-  problem: string;
-  solution: string;
   stack: string[];
   impact: string;
+}
+
+export interface CertificationItem {
+  id: string;
+  title: string;
+  issuer: string;
+  status: 'Certified' | 'In Progress';
+}
+
+export interface SkillCategoryCard {
+  id: string;
+  title: string;
+  skills: string[];
 }
 
 export interface OffTheClockCard {
@@ -31,12 +44,6 @@ export interface OffTheClockCard {
   title: string;
   front: string;
   back: string;
-}
-
-export interface SkillCategoryCard {
-  id: string;
-  title: string;
-  skills: string[];
 }
 
 export const PROFILE = {
@@ -83,95 +90,93 @@ export const OFF_THE_CLOCK_CARDS: OffTheClockCard[] = [
 
 export const POPULAR_TRACKS: TrackItem[] = [
   {
-    id: 'workflows',
+    id: 'stakeholders-figma',
     number: '01',
-    title: 'Enterprise Workflow Automation',
-    subtitle: '30+ post-purchase workflows • $77K annual impact',
-    stackTag: 'SQL • JavaScript • APIs',
-    duration: '2024–Now',
-    plays: '30+ Flows',
+    title: 'Stakeholder Alignment & Figma Reviews',
+    subtitle: 'Translating client needs & UI flows into build-ready specs',
+    stackTag: 'Figma • Stakeholders',
+    duration: 'Discovery',
+    plays: 'Pre-Build',
     details: {
       impact:
-        'Built and maintained 30+ production workflows at Accenture supporting post-purchase customer journeys, delivering $77,000 in client-documented annual impact.',
+        'Collaborated directly with anonymized enterprise client stakeholders to turn ambiguous business requirements into clear, scalable workflow solutions.',
       architecture: [
-        'Embedded SQL & JavaScript inside workflow platforms for dynamic customer routing.',
-        'Processed JSON API responses with resilient error handling and edge-case logic.',
-        'Delivered rapid post-deployment production hotfixes with root-cause documentation.',
+        'Reviewed Figma designs from both business and technical perspectives before build commenced.',
+        'Bridged communication across product, design, and engineering teams.',
       ],
-      metrics: ['$77,000 Annual Impact', '30+ Production Workflows', 'Accenture Recognition Award'],
+      metrics: ['Client-Facing', 'Zero-Ambiguity Reviews', 'Cross-Functional'],
     },
   },
   {
-    id: 'design-tdd',
+    id: 'tdd-lrd',
     number: '02',
-    title: 'Technical Design & Stakeholder Alignment',
-    subtitle: 'Client requirements & Figma reviews to TDDs/LRDs',
-    stackTag: 'TDD • LRD • Figma',
-    duration: 'SDLC',
+    title: 'Technical Design & Low-Level Docs',
+    subtitle: 'Authored TDDs & LRDs for rules, APIs, exceptions & tests',
+    stackTag: 'TDD • LRD • SDLC',
+    duration: 'Design',
     plays: '100% Spec',
     details: {
       impact:
-        'Partnered directly with anonymized client stakeholders to turn ambiguous business rules into clear Technical Design Documents (TDD) and Low-Level Requirement Documents (LRD).',
+        'Authored comprehensive Technical Design Documents (TDD) and Low-Level Requirement Documents (LRD) for every production delivery.',
       architecture: [
-        'Reviewed Figma flows from both business and technical perspectives before build.',
-        'Documented API contracts, exception handling, and test scenarios for every release.',
+        'Defined workflow behaviour, business rules, API integrations, and exception handling.',
+        'Outlined end-to-end testing scenarios prior to QA and deployment.',
       ],
-      metrics: ['End-to-End SDLC', 'Zero-Ambiguity Handoffs', 'Cross-Functional Lead'],
+      metrics: ['TDD Authoring', 'LRD Specs', 'Full SDLC Ownership'],
     },
   },
   {
-    id: 'appsheet',
+    id: 'sql-js-routing',
     number: '03',
-    title: 'AppSheet Onboarding Platform',
-    subtitle: 'Solo-built role-based hub for SOPs & training',
-    stackTag: 'Google AppSheet',
-    duration: 'Solo Build',
-    plays: '1 Unified Hub',
+    title: 'Embedded SQL & JavaScript Routing',
+    subtitle: 'Dynamic data-driven business rules & JSON API edge cases',
+    stackTag: 'SQL • JavaScript • JSON',
+    duration: 'Build',
+    plays: 'Core Logic',
     details: {
       impact:
-        'Independently designed and launched a role-based onboarding management app using Google AppSheet, replacing fragmented Drive folders with one structured hub.',
+        'Wrote SQL and JavaScript embedded directly within workflow platforms to enforce complex business rules and power dynamic customer routing.',
       architecture: [
-        'Role-based views tailored to onboarding cohorts and mentors.',
-        'Centralized SOPs, training guides, and resource links for fast ramp-up.',
+        'Parsed external API JSON responses with resilient error handling and edge-case logic.',
+        'Maintained strict data integrity across high-volume customer journeys.',
       ],
-      metrics: ['Role-Based Access', 'Unified SOP Hub', 'Independent Delivery'],
+      metrics: ['Dynamic Routing', 'API Error Handling', 'Data-Driven Rules'],
     },
   },
   {
-    id: 'plx-analytics',
+    id: 'hotfixes-rca',
     number: '04',
-    title: 'Leadership PLX Analytics Dashboards',
-    subtitle: 'Automated PLX scripts for productivity & utilisation',
-    stackTag: 'PLX • SQL',
-    duration: 'Analytics',
-    plays: 'Live KPIs',
+    title: 'Production Hotfixes & Root-Cause Analysis',
+    subtitle: 'Targeted post-deployment fixes under operational pressure',
+    stackTag: 'RCA • Hotfixes',
+    duration: 'Support',
+    plays: 'SLA Guard',
     details: {
       impact:
-        'Built and maintained PLX dashboards for project leadership—automating data extraction and aggregation for performance monitoring and resource planning.',
+        'Delivered rapid hotfixes for multiple production issues post-deployment, protecting live customer journeys under tight operational timelines.',
       architecture: [
-        'Designed dashboard structure and authored automated PLX aggregation scripts.',
-        'Surfaced real-time team utilisation and delivery throughput metrics.',
+        'Performed deep root-cause analysis across workflow logs and API payloads.',
+        'Published clear resolution documentation to prevent issue recurrence.',
       ],
-      metrics: ['Automated Extraction', 'Leadership Visibility', 'Resource Planning'],
+      metrics: ['Rapid Hotfixes', 'Root-Cause Docs', 'Production Stability'],
     },
   },
   {
-    id: 'certifications',
+    id: 'accenture-awards',
     number: '05',
-    title: 'Cloud & Applied AI Certifications',
-    subtitle: 'Gemini Enterprise Agent Specialist • OCI Certified',
-    stackTag: 'Gemini • OCI • AI',
-    duration: '2025',
-    plays: '3 Certs',
+    title: 'Accenture Performance Recognition',
+    subtitle: 'Monthly & quarterly leadership awards for high-impact delivery',
+    stackTag: 'Delivery • Quality',
+    duration: '2024–Now',
+    plays: 'Awarded',
     details: {
       impact:
-        'Expanding enterprise workflow expertise into cloud infrastructure and applied generative AI agents.',
+        'Recipient of monthly and quarterly performance recognition awards at Accenture, awarded by project leadership for excellence in delivery and high-impact client contributions.',
       architecture: [
-        'Certified Partner Specialist — Gemini Enterprise Agent Development.',
-        'Oracle Cloud Infrastructure 2025 Foundations Associate (Certified).',
-        'Oracle Cloud Infrastructure Generative AI Professional (In Progress).',
+        'Recognized for consistent quality of work and taking end-to-end ownership.',
+        'Sustained high reliability across critical post-purchase workflow releases.',
       ],
-      metrics: ['Gemini Agent Dev', 'OCI Foundations', 'OCI GenAI (In Progress)'],
+      metrics: ['Monthly Awards', 'Quarterly Awards', 'Leadership Recognition'],
     },
   },
 ];
@@ -181,43 +186,61 @@ export const DISCOGRAPHY_PROJECTS: AlbumProject[] = [
     id: 'post-purchase-suite',
     title: 'Post-Purchase Workflow Suite',
     subtitle: '30+ production flows • $77K impact',
+    summary:
+      'Built and maintained 30+ enterprise post-purchase workflows supporting replacements, subscriptions, returns, refunds, and fraud prevention.',
     year: '2024–Now',
     gradient: 'from-[#1DB954] via-[#15803d] to-[#09090b]',
+    labelColor: '#1DB954',
     accentShape: '01',
-    problem:
-      'High-volume post-purchase journeys (replacements, returns, refunds, subscriptions, fraud checks) needed consistent, error-proof automation across client APIs.',
-    solution:
-      'Architected 30+ production workflows with embedded SQL/JavaScript rules, JSON edge-case handling, and clear TDD/LRD specs.',
     stack: ['JavaScript', 'SQL', 'APIs & JSON', 'TDD / LRD'],
-    impact: '$77,000 client-documented annual impact across multiple anonymized enterprise projects.',
+    impact: '$77,000 client-documented annual impact across anonymized enterprise projects.',
   },
   {
     id: 'appsheet-hub',
     title: 'Role-Based Onboarding Hub',
     subtitle: 'Google AppSheet • Solo build',
+    summary:
+      'Independently designed and built a role-based Google AppSheet portal unifying training materials, SOPs, and scattered Drive resources.',
     year: '2024',
     gradient: 'from-[#3B82F6] via-[#1D4ED8] to-[#121212]',
+    labelColor: '#3B82F6',
     accentShape: '02',
-    problem:
-      'Training materials, SOPs, and onboarding resources were scattered across multiple Google Drives, slowing down new-joiner ramp-up.',
-    solution:
-      'Independently designed and built a role-based Google AppSheet application consolidating all onboarding assets into one guided experience.',
     stack: ['Google AppSheet', 'Google Drive', 'Apps Script'],
-    impact: 'Eliminated fragmented folder hunting with a single role-aware onboarding portal.',
+    impact: 'Consolidated fragmented Drive folders into one structured, role-aware onboarding hub.',
   },
   {
     id: 'plx-telemetry',
     title: 'Leadership PLX Dashboards',
     subtitle: 'Automated PLX • Resource KPIs',
+    summary:
+      'Designed dashboard structure and authored PLX scripts for automated data extraction, surfacing productivity and utilisation metrics for leadership.',
     year: '2025',
     gradient: 'from-[#A855F7] via-[#6D28D9] to-[#121212]',
+    labelColor: '#A855F7',
     accentShape: '03',
-    problem:
-      'Project leadership lacked automated visibility into team productivity and utilisation across active workflow deliveries.',
-    solution:
-      'Designed dashboard architecture and wrote PLX scripts for automated data extraction and aggregation.',
     stack: ['PLX Dashboards', 'PLX Scripts', 'SQL'],
     impact: 'Enabled real-time performance monitoring and data-driven resource planning.',
+  },
+];
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    id: 'gemini-agent',
+    title: 'Certified Partner Specialist: Gemini Enterprise Agent Development',
+    issuer: 'Google Cloud / Partner',
+    status: 'Certified',
+  },
+  {
+    id: 'oci-foundations',
+    title: 'Oracle Cloud Infrastructure 2025 Foundations Associate',
+    issuer: 'Oracle',
+    status: 'Certified',
+  },
+  {
+    id: 'oci-genai',
+    title: 'Oracle Cloud Infrastructure Generative AI Professional',
+    issuer: 'Oracle',
+    status: 'In Progress',
   },
 ];
 
@@ -257,8 +280,6 @@ export const SKILL_CATEGORIES: SkillCategoryCard[] = [
       'Figma (Review)',
       'Gemini',
       'Prompt Engineering',
-      'OCI 2025 Foundations',
-      'OCI GenAI (In Progress)',
       'Internal Enterprise Bug Tracking',
     ],
   },
